@@ -1,0 +1,18 @@
+# Local environment and credential files
+.env
+.env.*
+!.env.example
+backend/.env
+database/*.env
+database/credentials.json
+
+# Generated dependencies, caches, and uploads
+node_modules/
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+backend/.venv/
+backend/__pycache__/
+backend/**/__pycache__/
+backend/uploads/
+*.py[cod]
