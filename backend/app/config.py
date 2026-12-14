@@ -12,6 +12,12 @@ load_dotenv(BACKEND_DIR / ".env")
 
 JWT_SECRET = os.environ["JWT_SECRET"]
 COOKIE_SECURE = os.getenv("COOKIE_SECURE", "0") == "1"
+COOKIE_SAMESITE = os.getenv(
+    "COOKIE_SAMESITE",
+    "none" if COOKIE_SECURE else "lax",
+).strip().lower()
+if COOKIE_SAMESITE not in {"lax", "strict", "none"}:
+    COOKIE_SAMESITE = "none" if COOKIE_SECURE else "lax"
 
 
 class SMTPConfigurationError(ValueError):

@@ -7,9 +7,19 @@ from sqlalchemy.orm import declarative_base, sessionmaker
 
 load_dotenv()
 
-DATABASE_URL = os.getenv("DATABASE_URL")
-if not DATABASE_URL:
+def _normalize_database_url(url: str) -> str:
+    """Normalize managed PostgreSQL URLs to use the installed psycopg v3 driver."""
+    if url.startswith("postgres://"):
+        return "postgresql+psycopg://" + url[len("postgres://"):]
+    if url.startswith("postgresql://"):
+        return "postgresql+psycopg://" + url[len("postgresql://"):]
+    return url
+
+
+raw_database_url = os.getenv("DATABASE_URL")
+if not raw_database_url:
     raise RuntimeError("DATABASE_URL must be set to the PostgreSQL nearhood_db connection string.")
+DATABASE_URL = _normalize_database_url(raw_database_url)
 engine_options = {"pool_pre_ping": True}
 if DATABASE_URL.startswith("sqlite"):
     engine_options["connect_args"] = {"check_same_thread": False}

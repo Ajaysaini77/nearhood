@@ -26,7 +26,7 @@ from pydantic import BaseModel, EmailStr, Field
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
-from app.config import COOKIE_SECURE, JWT_SECRET
+from app.config import COOKIE_SAMESITE, COOKIE_SECURE, JWT_SECRET
 from app.services.email_service import EmailDeliveryError, send_otp_email
 from database import get_db
 from models import User
@@ -145,7 +145,7 @@ def create_session(user: User, response: Response) -> dict[str, int | str | None
         COOKIE,
         token,
         httponly=True,
-        samesite="lax",
+        samesite=COOKIE_SAMESITE,
         secure=COOKIE_SECURE,
         max_age=SESSION_TTL,
         path="/",
@@ -390,6 +390,6 @@ def logout(res: Response):
         path="/",
         secure=COOKIE_SECURE,
         httponly=True,
-        samesite="lax",
+        samesite=COOKIE_SAMESITE,
     )
     return {"ok": True}
