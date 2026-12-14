@@ -1,5 +1,7 @@
 """Catalog and vendor inventory endpoints."""
 
+import os
+import tempfile
 from pathlib import Path
 from typing import Literal, Optional
 from uuid import uuid4
@@ -15,7 +17,12 @@ from models import Category, Product, ProductImage, User, VendorInventory, Vendo
 
 
 router = APIRouter(prefix="/api/catalog", tags=["catalog"])
-UPLOAD_DIRECTORY = Path(__file__).parent / "uploads"
+_default_upload_dir = (
+    Path(tempfile.gettempdir()) / "nearhood-uploads"
+    if os.getenv("VERCEL")
+    else Path(__file__).parent / "uploads"
+)
+UPLOAD_DIRECTORY = Path(os.getenv("UPLOAD_DIR") or _default_upload_dir)
 PRODUCT_IMAGE_DIRECTORY = UPLOAD_DIRECTORY / "product-images"
 MAX_PRODUCT_IMAGE_BYTES = 5 * 1024 * 1024
 

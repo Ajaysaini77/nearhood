@@ -14,7 +14,7 @@ LIVE_TTL_SECONDS = int(os.getenv("LIVE_TTL_SECONDS", "90"))
 if LIVE_TTL_SECONDS <= 0:
     raise ValueError("LIVE_TTL_SECONDS must be greater than zero.")
 
-REDIS_URL = os.getenv("REDIS_URL", "redis://127.0.0.1:6379/0")
+REDIS_URL = os.getenv("REDIS_URL") or os.getenv("KV_URL") or "redis://127.0.0.1:6379/0"
 KEY_PREFIX = "nearhood:live:vendor:"
 _redis_client: Optional[redis.Redis] = None
 T = TypeVar("T")

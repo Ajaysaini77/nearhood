@@ -16,7 +16,11 @@ def _normalize_database_url(url: str) -> str:
     return url
 
 
-raw_database_url = os.getenv("DATABASE_URL")
+raw_database_url = (
+    os.getenv("DATABASE_URL")
+    or os.getenv("POSTGRES_URL")
+    or os.getenv("POSTGRES_PRISMA_URL")
+)
 if not raw_database_url:
     raise RuntimeError("DATABASE_URL must be set to the PostgreSQL nearhood_db connection string.")
 DATABASE_URL = _normalize_database_url(raw_database_url)

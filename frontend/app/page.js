@@ -10,10 +10,16 @@ import {
 } from "lucide-react";
 
 const MapView = dynamic(() => import("../components/MapView"), { ssr: false });
-const rawApi = (process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000").trim();
-const API = /^https?:\/\//i.test(rawApi) ? rawApi : `https://${rawApi}`;
+const rawApi = (process.env.NEXT_PUBLIC_API_URL ?? "").trim();
 const apiUrl = path => {
-  const url = new URL(API);
+  if (rawApi === "/" || rawApi.toLowerCase() === "same-origin") {
+    return path;
+  }
+  if (!rawApi && typeof window !== "undefined" && !["localhost", "127.0.0.1"].includes(window.location.hostname)) {
+    return path;
+  }
+  const target = rawApi || "http://127.0.0.1:8000";
+  const url = new URL(/^https?:\/\//i.test(target) ? target : `https://${target}`);
   if (typeof window !== "undefined" && ["localhost", "127.0.0.1"].includes(window.location.hostname)
       && ["localhost", "127.0.0.1"].includes(url.hostname)) {
     url.hostname = window.location.hostname;
